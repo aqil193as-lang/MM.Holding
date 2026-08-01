@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aedyxsma.MM.Holding | Interior Design & Pembinaan</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. Tetapan Utama & CSS Variables
+           ========================================================================== */
+        :root {
+            --bg-dark: #121418;
+            --bg-card: #1a1d24;
+            --bg-light: #f8f9fa;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dark: #0f172a;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f3cb47;
+            --accent-glow: rgba(212, 175, 55, 0.25);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container Selaras */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .highlight-text {
+            color: var(--accent-gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        /* ==========================================================================
+           2. Mikro-Interaksi & Butang (CTA)
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: all var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b89228 100%);
+            color: #000;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        /* Ripple Micro-interaction Effect */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease-out, height 0.6s ease-out;
+            z-index: -1;
+        }
+
+        .btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px var(--accent-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            margin-left: 0.75rem;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        /* Floating interactive element */
+        .pulse-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* ==========================================================================
+           3. Navigasi / Header
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.25rem 0;
+            transition: all 0.3s ease;
+            background: rgba(18, 20, 24, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(18, 20, 24, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            padding: 0.25rem 0;
+            transition: color var(--transition-fast);
+        }
+
+        /* Micro hover line */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        /* ==========================================================================
+           4. Hero Section
+           ========================================================================== */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+        }
+
+        .hero-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            padding: 10px;
+            box-shadow: var(--shadow-lg);
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .hero-img-wrapper {
+            width: 100%;
+            height: 420px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .hero-card:hover .hero-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        /* Glassmorphism Badge inside Hero Card */
+        .hero-experience-badge {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(18, 20, 24, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .exp-number {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .exp-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================================================
+           5. Tentang Kami (About Us)
+           ========================================================================== */
+        .about {
+            padding: 100px 0;
+            background-color: #0d0f12;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: transform var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        /* ==========================================================================
+           6. Kelebihan Kami (USP Section)
+           ========================================================================== */
+        .features {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-bounce);
+            cursor: default;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--accent-gold);
+            color: #000;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           7. Galeri & Servis (Portfolio/Services)
+           ========================================================================== */
+        .portfolio {
+            padding: 100px 0;
+            background-color: #0d0f12;
+        }
+
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 320px;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18, 20, 24, 0.95) 0%, transparent 80%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-overlay h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .portfolio-overlay p {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           8. Sistem Tempahan Online (Booking Section)
+           ========================================================================== */
+        .booking {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .booking-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3.5rem 3rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--accent-glow);
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        /* Interactive Focus state for inputs */
+        .form-control:focus {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.02);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        select.form-control option {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        /* Animated Success Message */
+        .booking-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .booking-success.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        /* ==========================================================================
+           9. Footer
+           ========================================================================== */
+        .footer {
+            background-color: #0a0b0d;
+            border-top: 1px solid var(--border-color);
+            padding: 70px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+            font-family: var(--font-body);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all var(--transition-bounce);
+        }
+
+        .social-btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           10. Animasi CSS Global & Scroll Reveal
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ==========================================================================
+           11. Media Queries (Mobile First Responsive Adjustments)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.75rem;
+            }
+
+            .features-grid, .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: var(--bg-card);
+                flex-direction: column;
+                justify-content: center;
+                padding: 2rem;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .features-grid, .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .booking-wrapper {
+                padding: 2rem 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">aedyxsma.<span>MM</span></a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link">Utama</a></li>
+                <li><a href="#about" class="nav-link">Tentang Kami</a></li>
+                <li><a href="#features" class="nav-link">Kelebihan</a></li>
+                <li><a href="#portfolio" class="nav-link">Galeri</a></li>
+                <li><a href="#booking" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Tempah Sekarang</a></li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content reveal">
+                    <div class="pulse-badge">
+                        <span class="pulse-dot"></span> Pakar Rekaan Interior & Pembinaan
+                    </div>
+                    <h1 class="hero-title">Membina Ruang Impian Dengan <span class="highlight-text">Estetika</span> & Ketelitian.</h1>
+                    <p class="hero-description">
+                        aedyxsma.MM.Holding membawa transformasi magis ke dalam ruang kediaman dan komersial anda. Gabungan seni reka moden dan kepakaran pembinaan berkualiti tinggi.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#booking" class="btn btn-primary">Atur Janji Temu</a>
+                        <a href="#portfolio" class="btn btn-outline">Lihat Hasil Kerja</a>
+                    </div>
+                </div>
+
+                <div class="hero-card reveal">
+                    <div class="hero-img-wrapper">
+                        <!-- Visual Fallback/Placeholder Premium Interior -->
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="[Gambar Interior Design Mewah Moden]">
+                    </div>
+                    <div class="hero-experience-badge">
+                        <span class="exp-number">10+</span>
+                        <span class="exp-text">Tahun<br>Pengalaman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Tentang Kami -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img reveal">
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="[Gambar Projek Pembinaan dan Rekaan Inner]" style="width: 100%; height: 100%; display: block;">
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <h2 class="section-title" style="text-align: left;">Merealisasikan Idea Seni Bina & Hiasan Dalaman</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Di <strong>aedyxsma.MM.Holding</strong>, kami percaya setiap ruang mempunyai potensinya yang tersendiri. Kami komited untuk memberikan sentuhan rekaan eksklusif yang memikat hati serta berfungsi sepenuhnya mengikut gaya hidup anda.
+                    </p>
+                    <p style="color: var(--text-muted);">
+                        Pasukan arkitek dan pereka dalaman kami sentiasa memastikan setiap projek disiapkan mengikut standard industri tertinggi tanpa mengabaikan impian dan Bajet anda.
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" data-target="250">0</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Projek Selesai</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-target="99">0</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">% Kepuasan Pelanggan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Kelebihan Kami (USP) -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title reveal">Mengapa Pilih Kami?</h2>
+            <p class="section-subtitle reveal">Tiga teras utama yang menjadi pegangan kami dalam memberikan perkhidmatan terbaik untuk anda.</p>
+
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </div>
+                    <h3>Hasil Berkualiti</h3>
+                    <p>Penggunaan bahan binaan premium dan ketelitian dalam setiap sudut kemasan rekaan untuk ketahanan jangka panjang.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h3>Pantas & On-Time</h3>
+                    <p>Pengurusan projek yang efisien memastikan setiap kerja pembinaan dan dekorasi siap mengikut jadual yang ditetapkan.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <h3>Sangat Berbaloi</h3>
+                    <p>Pakej rekaan berciri fleksibel mengikut bajet anda tanpa kompromi ke atas kualiti dan nilai estetika.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Galeri / Servis -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title reveal">Galeri Rekaan Kami</h2>
+            <p class="section-subtitle reveal">Inspirasi projek hiasan dalaman dan pembinaan terkini daripada aedyxsma.MM.Holding.</p>
+
+            <div class="portfolio-filter reveal">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="residential">Kediaman</button>
+                <button class="filter-btn" data-filter="commercial">Komersial</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Item 1 -->
+                <div class="portfolio-item reveal" data-category="residential">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80" alt="[Gambar Ruang Tamu Moden Minimalis]">
+                    <div class="portfolio-overlay">
+                        <h4>Ruang Tamu Minimalis</h4>
+                        <p>Kediaman Peribadi</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item reveal" data-category="commercial">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="[Gambar Pejabat Mewah Modern]">
+                    <div class="portfolio-overlay">
+                        <h4>Pejabat Korporat</h4>
+                        <p>Ruang Komersial</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item reveal" data-category="residential">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="[Gambar Dapur Moden Sleek]">
+                    <div class="portfolio-overlay">
+                        <h4>Dapur Sleek & Moden</h4>
+                        <p>Kediaman Peribadi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tempahan Janji Temu Online -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="booking-wrapper reveal">
+                <div id="bookingFormContent">
+                    <h2 class="section-title">Tempah Konsultasi Percuma</h2>
+                    <p class="section-subtitle" style="margin-bottom: 1.5rem;">Pilih tarikh dan masa yang sesuai untuk berbincang mengenai rekaan impian anda bersama pakar kami.</p>
+
+                    <form id="appointmentForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Nama Penuh</label>
+                                <input type="text" id="fullName" class="form-control" placeholder="cth. Ahmad Firdaus" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Nombor Telefon (WhatsApp)</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="cth. 0123456789" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="serviceType">Jenis Perkhidmatan</label>
+                                <select id="serviceType" class="form-control" required>
+                                    <option value="" disabled selected>Pilih Perkhidmatan</option>
+                                    <option value="Interior Design Rumah">Interior Design Rumah</option>
+                                    <option value="Interior Design Pejabat">Interior Design Pejabat / Kedai</option>
+                                    <option value="Ubahsuai & Pembinaan">Ubahsuai & Pembinaan (Renovation)</option>
+                                    <option value="Konsultasi Sahaja">Konsultasi Rekaan Sahaja</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookingDate">Tarikh Pilihan</label>
+                                <input type="date" id="bookingDate" class="form-control" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="notes">Nota / Catatan Tambahan (Pilihan)</label>
+                                <textarea id="notes" class="form-control" rows="3" placeholder="Sebutkan saiz ruang atau konsep rekaan pilihan anda..."></textarea>
+                            </div>
+
+                            <div class="form-group full-width" style="margin-top: 1rem;">
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                    <span>Sahkan Tempahan Janji Temu</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Form Success State -->
+                <div class="booking-success" id="bookingSuccess">
+                    <div class="success-icon">✓</div>
+                    <h3>Tempahan Berjaya Diterima!</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem; margin-bottom: 1.5rem;">
+                        Terima kasih, <span id="clientName" style="color: var(--accent-gold); font-weight: 600;"></span>. Pasukan aedyxsma.MM.Holding akan menghubungi anda dalam masa 24 jam untuk pengesahan tarikh.
+                    </p>
+                    <button class="btn btn-outline" id="resetFormBtn">Buat Tempahan Baru</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">aedyxsma.<span>MM</span></a>
+                    <p>Pakar rekaan hiasan dalaman dan pembinaan berkualiti, pantas dan berbaloi untuk memenuhi aspirasi ruang gaya hidup anda.</p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Pautan Pantas</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Utama</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#features">Kelebihan</a></li>
+                        <li><a href="#portfolio">Galeri</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Perkhidmatan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#booking">Hiasan Dalaman</a></li>
+                        <li><a href="#booking">Pengubahsuaian</a></li>
+                        <li><a href="#booking">Rekaan 3D & Pelan</a></li>
+                        <li><a href="#booking">Konsultasi Tapak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Hubungi Kami</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">aedyxsma.MM.Holding<br>Kuala Lumpur, Malaysia</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-btn" aria-label="Facebook">FB</a>
+                        <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+                        <a href="#" class="social-btn" aria-label="WhatsApp">WA</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 aedyxsma.MM.Holding. Hak Cipta Terpelihara. Rekaan UI/UX Moden.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       12. Vanilla JavaScript (Interaktiviti & Mikro-Interaksi)
+       ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* 1. Header Scroll Shadow Effect */
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            /* 2. Responsive Mobile Menu Toggle */
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Tutup menu selepas klik link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            /* 3. Scroll Reveal Animation */
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                revealElements.forEach(el => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    const elementVisible = 100;
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger sekali semasa awal load
+
+            /* 4. Number Counter Animation untuk "Tentang Kami" */
+            const statNumbers = document.querySelectorAll('.stat-number');
+            let animatedStats = false;
+
+            const animateStats = () => {
+                const aboutSection = document.getElementById('about');
+                const sectionPos = aboutSection.getBoundingClientRect().top;
+                const screenPos = window.innerHeight;
+
+                if (sectionPos < screenPos && !animatedStats) {
+                    animatedStats = true;
+                    statNumbers.forEach(num => {
+                        const target = +num.getAttribute('data-target');
+                        let count = 0;
+                        const speed = target / 50;
+
+                        const updateCount = () => {
+                            count += speed;
+                            if (count < target) {
+                                num.innerText = Math.ceil(count);
+                                setTimeout(updateCount, 30);
+                            } else {
+                                num.innerText = target;
+                            }
+                        };
+                        updateCount();
+                    });
+                }
+            };
+
+            window.addEventListener('scroll', animateStats);
+
+            /* 5. 3D Card Tilt Effect pada Hero Card (Micro-interaction) */
+            const heroCard = document.querySelector('.hero-card');
+            if (heroCard && window.innerWidth > 768) {
+                heroCard.addEventListener('mousemove', (e) => {
+                    const rect = heroCard.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+
+                    heroCard.style.transform = `perspective(1000px) rotateX(${-y / 20}deg) rotateY(${x / 20}deg)`;
+                });
+
+                heroCard.addEventListener('mouseleave', () => {
+                    heroCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            /* 6. Penapis Galeri (Portfolio Filter) */
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => { item.style.display = 'none'; }, 300);
+                        }
+                    });
+                });
+            });
+
+            /* 7. Borang Tempahan Interaktif (Booking Logic) */
+            const appointmentForm = document.getElementById('appointmentForm');
+            const bookingFormContent = document.getElementById('bookingFormContent');
+            const bookingSuccess = document.getElementById('bookingSuccess');
+            const clientName = document.getElementById('clientName');
+            const resetFormBtn = document.getElementById('resetFormBtn');
+
+            // Hadkan pilihan tarikh minima bermula hari esok
+            const dateInput = document.getElementById('bookingDate');
+            const today = new Date();
+            today.setDate(today.getDate() + 1);
+            dateInput.min = today.toISOString().split('T')[0];
+
+            appointmentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameVal = document.getElementById('fullName').value;
+
+                // Animasi pertukaran view borang
+                bookingFormContent.style.opacity = '0';
+                setTimeout(() => {
+                    bookingFormContent.style.display = 'none';
+                    clientName.textContent = nameVal;
+                    bookingSuccess.classList.add('active');
+                }, 400);
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                appointmentForm.reset();
+                bookingSuccess.classList.remove('active');
+                bookingFormContent.style.display = 'block';
+                setTimeout(() => {
+                    bookingFormContent.style.opacity = '1';
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>
+
